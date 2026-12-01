@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>OKR Tracker — Tháng 12/2026</title>
+<script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+  </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF7F4; --surface:#ffffff; --surface2:#F3EFEA; --ink:#2C2C2E; --ink2:#6E6E73; --line:#E9E2DA;
+    --hero:#A9C7E8; --hero-ink:#23405E;
+    --codered:#FADBD8; --codered-ink:#7B1F1F; --codered-dot:#E57373;
+    --failing:#FDEBD0; --failing-ink:#7A3E00; --failing-dot:#F0A868;
+    --insufficient:#FEF3C7; --insufficient-ink:#6B5310; --insufficient-dot:#E9C96B;
+    --ontrack:#D1EBC8; --ontrack-ink:#2E5E24; --ontrack-dot:#7FB069;
+    --achieved:#D6EAF8; --achieved-ink:#1A3A5C; --achieved-dot:#7AA8D8;
+    --accent:#7AA8D8; --btn:#2C2C2E; --btn-ink:#ffffff;
+    --shadow:0 2px 14px rgba(60,50,30,.05),0 1px 3px rgba(60,50,30,.04);
+    --shadow-sm:0 1px 6px rgba(60,50,30,.05);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1C1C1E; --surface:#2C2C2E; --surface2:#3A3A3C; --ink:#F5F5F7; --ink2:#AEAEB2; --line:#48484A;
+      --hero:#7FA8D0; --hero-ink:#10243A;
+      --codered:#FADBD8; --codered-ink:#7B1F1F; --codered-dot:#E57373;
+      --failing:#FDEBD0; --failing-ink:#7A3E00; --failing-dot:#F0A868;
+      --insufficient:#FEF3C7; --insufficient-ink:#6B5310; --insufficient-dot:#E9C96B;
+      --ontrack:#D1EBC8; --ontrack-ink:#2E5E24; --ontrack-dot:#7FB069;
+      --achieved:#D6EAF8; --achieved-ink:#1A3A5C; --achieved-dot:#7AA8D8;
+      --accent:#8AB4E0; --btn:#F5F5F7; --btn-ink:#1C1C1E;
+      --shadow:0 2px 14px rgba(0,0,0,.22),0 1px 3px rgba(0,0,0,.18);
+      --shadow-sm:0 1px 6px rgba(0,0,0,.2);
+      color-scheme: dark;
+    }
+  }
+  html[data-theme="light"]{ --bg:#FAF7F4; --surface:#ffffff; --surface2:#F3EFEA; --ink:#2C2C2E; --ink2:#6E6E73; --line:#E9E2DA; --hero:#A9C7E8; --hero-ink:#23405E; --codered:#FADBD8; --codered-ink:#7B1F1F; --codered-dot:#E57373; --failing:#FDEBD0; --failing-ink:#7A3E00; --failing-dot:#F0A868; --insufficient:#FEF3C7; --insufficient-ink:#6B5310; --insufficient-dot:#E9C96B; --ontrack:#D1EBC8; --ontrack-ink:#2E5E24; --ontrack-dot:#7FB069; --achieved:#D6EAF8; --achieved-ink:#1A3A5C; --achieved-dot:#7AA8D8; --accent:#7AA8D8; --btn:#2C2C2E; --btn-ink:#ffffff; --shadow:0 2px 14px rgba(60,50,30,.05),0 1px 3px rgba(60,50,30,.04); --shadow-sm:0 1px 6px rgba(60,50,30,.05); color-scheme: light; }
+  html[data-theme="dark"]{ --bg:#1C1C1E; --surface:#2C2C2E; --surface2:#3A3A3C; --ink:#F5F5F7; --ink2:#AEAEB2; --line:#48484A; --hero:#7FA8D0; --hero-ink:#10243A; --codered:#FADBD8; --codered-ink:#7B1F1F; --codered-dot:#E57373; --failing:#FDEBD0; --failing-ink:#7A3E00; --failing-dot:#F0A868; --insufficient:#FEF3C7; --insufficient-ink:#6B5310; --insufficient-dot:#E9C96B; --ontrack:#D1EBC8; --ontrack-ink:#2E5E24; --ontrack-dot:#7FB069; --achieved:#D6EAF8; --achieved-ink:#1A3A5C; --achieved-dot:#7AA8D8; --accent:#8AB4E0; --btn:#F5F5F7; --btn-ink:#1C1C1E; --shadow:0 2px 14px rgba(0,0,0,.22),0 1px 3px rgba(0,0,0,.18); --shadow-sm:0 1px 6px rgba(0,0,0,.2); color-scheme: dark; }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",-apple-system,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button,[role="button"],select,input,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+  button{min-height:36px;cursor:pointer}
+  select{cursor:pointer}
+  .wrap{max-width:1180px;margin:0 auto;padding:10px 16px 64px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  svg.ic{flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- Toolbar / Factor keys — pastel, Apple rounded ---------- */
+  .toolbar{position:sticky;top:10px;z-index:20;background:var(--surface);color:var(--ink);padding:14px 16px;margin:0;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+  .toolbar-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .toolbar .label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-right:2px}
+  .fbtn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);font-weight:600;box-shadow:none}
+  .toolbar .fbtn{border-color:var(--line);background:var(--surface2);color:var(--ink)}
+  .toolbar .fbtn.primary{background:var(--hero);color:var(--hero-ink);border-color:transparent}
+  .toolbar .fbtn.on{background:var(--insufficient);border-color:transparent;color:var(--insufficient-ink)}
+  .fbtn:active{transform:translateY(1px)}
+  .toolbar-note{font-size:12.5px;color:var(--ink2);margin-top:9px}
+  .toolbar-note b{color:var(--ink)}
+
+  /* ---------- Level navigation — segmented, Apple rounded ---------- */
+  .levelnav{display:flex;gap:4px;margin:16px 0 4px;border:1px solid var(--line);border-radius:18px;overflow:hidden;flex-wrap:wrap;background:var(--surface);padding:4px;box-shadow:var(--shadow-sm)}
+  .levelnav button{flex:1;min-width:120px;min-height:44px;border:none;border-radius:14px;background:transparent;font-weight:700;font-size:13.5px;padding:8px 6px;color:var(--ink)}
+  .levelnav button:last-child{border-right:none}
+  .levelnav button .sub{display:block;font-size:11px;font-weight:500;color:var(--ink2)}
+  .levelnav button.active{background:var(--hero);color:var(--hero-ink)}
+  .levelnav button.active .sub{color:var(--hero-ink);opacity:.8}
+  .crumb{font-size:12.5px;color:var(--ink2);margin:10px 2px 0}
+  .crumb b{color:var(--ink)}
+  .lvl-note{font-size:13px;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:14px 0 0}
+  .milestone{display:flex;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);align-items:center;margin-top:8px}
+  .milestone .mt{flex:1;font-weight:600;font-size:14.5px}
+  .milestone .md{font-size:12.5px;color:var(--ink2);font-weight:500}
+
+  /* ---------- Hero (month view) — pastel, Apple rounded ---------- */
+  .hero{padding:26px 0 4px}
+  .hero h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:0;font-weight:800;letter-spacing:-.02em}
+  .hero h1 .hl{background:var(--hero);color:var(--hero-ink);padding:2px 16px 4px;display:inline-block;border-radius:16px}
+  .hero .sub{font-size:clamp(15px,2.4vw,19px);font-weight:500;color:var(--ink2);margin:16px 0 0;max-width:660px;line-height:1.55}
+  .tindex{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+  .tindex a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:13.5px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px 7px 7px;box-shadow:var(--shadow-sm)}
+  .tindex a:hover{border-color:var(--tc)}
+  .tindex svg.ic{width:19px;height:19px;color:var(--ink2)}
+  .tnum-sm{width:28px;height:28px;border-radius:50%;background:var(--tc);color:var(--tc-ink);display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;font-family:"IBM Plex Mono",monospace;flex:none}
+
+  /* ---------- Vision anchor ---------- */
+  .vision{margin:22px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow-sm)}
+  .vision .vlabel{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .vision h1{font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:6px 0 4px;font-weight:800;letter-spacing:-.01em}
+  .vision .obj{font-size:clamp(15px,2.6vw,19px);color:var(--ink2);margin:0 0 16px}
+  .goals2030{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .g2030{background:var(--tc);border-radius:18px;padding:14px}
+  .g2030 .n{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--tc-ink);font-weight:700;opacity:.75}
+  .g2030 .t{font-weight:700;font-size:14.5px;margin:3px 0;color:var(--tc-ink)}
+  .g2030 .d{font-size:12px;color:var(--tc-ink);opacity:.85;line-height:1.45}
+
+  /* ---------- Summary strip — pastel cards, Apple rounded ---------- */
+  .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0 6px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow-sm)}
+  .stat .big{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+  .stat .cap{font-size:12px;color:var(--ink2);margin-top:2px}
+  .bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:10px}
+  .bar > div{height:100%;background:var(--hero);border-radius:99px;transition:width .3s}
+  .attention-list{margin:10px 0 0;padding:0;list-style:none}
+  .attention-list li{padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}
+  .attention-list a{color:var(--ink);text-decoration:none;font-weight:600}
+  .attention-list a:hover{text-decoration:underline}
+
+  /* ---------- Topic sections — pastel cards, Apple rounded ---------- */
+  section.topic{background:var(--surface);border:1px solid var(--line);border-radius:24px;margin:20px 0 0;padding:22px;scroll-margin-top:110px;box-shadow:var(--shadow-sm)}
+  .topic-grid{display:grid;grid-template-columns:minmax(250px,5fr) 7fr;gap:10px 36px}
+  .sec-head{display:flex;gap:12px;align-items:center}
+  .tnum-big{width:54px;height:54px;border-radius:50%;background:var(--tc);color:var(--tc-ink);font-weight:700;font-size:17px;display:inline-flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;flex:none}
+  .sec-head h2{font-size:clamp(22px,3vw,30px);margin:0;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+  .sec-head svg.ic{width:26px;height:26px;color:var(--ink2)}
+  .sec-title{font-size:clamp(20px,2.8vw,26px);margin:0 0 4px;font-weight:800}
+  .topic-left .objective{color:var(--ink);margin:14px 0 0;font-size:15px;font-weight:500;max-width:420px;line-height:1.55}
+  .topic-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;font-size:12px;color:var(--ink2);font-weight:600}
+  .topic-meta span{background:var(--surface2);border-radius:999px;padding:5px 10px}
+  .topic-meta .map{color:var(--ink);background:var(--tc)}
+  .topic-pct{display:flex;align-items:baseline;gap:10px;margin:16px 0 0}
+  .topic-pct .n{font-size:30px;font-weight:800;line-height:1}
+  .topic-pct .c{font-size:12.5px;color:var(--ink2)}
+  .topic-left .bar > div{background:var(--tc)}
+  .topic-actions{margin-top:14px}
+
+  .kr-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:600;color:var(--ink2);padding:2px 2px 10px}
+  .kr{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:18px;align-items:start;margin-bottom:10px}
+  @media (prefers-color-scheme: dark){ .kr{background:var(--surface2)} }
+  html[data-theme="dark"] .kr{background:var(--surface2)}
+  html[data-theme="light"] .kr{background:#FDFBF9}
+  .kr-circle{width:44px;height:44px;border-radius:50%;border:none;color:var(--tc-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13.5px;font-family:"IBM Plex Mono",monospace;background:var(--tc);flex:none}
+  .kr-circle.sm{width:38px;height:38px;font-size:12px}
+  .kr-main{flex:1;min-width:0}
+  .kr-text{font-weight:600;font-size:15px;line-height:1.45}
+  .kr-sub{font-size:12.5px;color:var(--ink2);margin-top:3px}
+  .kr-right{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+  .kr-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:end}
+  .ctl{display:flex;flex-direction:column;gap:5px;flex:1;min-width:132px}
+  .ctl label{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);padding-left:4px}
+  .badge{border:none;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;min-height:34px;white-space:nowrap;display:inline-flex;align-items:center}
+  .badge.codered{background:var(--codered);color:var(--codered-ink)}
+  .badge.failing{background:var(--failing);color:var(--failing-ink)}
+  .badge.insufficient{background:var(--insufficient);color:var(--insufficient-ink)}
+  .badge.ontrack{background:var(--ontrack);color:var(--ontrack-ink)}
+  .badge.achieved{background:var(--achieved);color:var(--achieved-ink)}
+  span.badge{display:inline-flex;align-items:center}
+  /* Status filter — clickable pastel pills, English label only */
+  .status-filter{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 2px;align-items:center}
+  .status-filter .sf-label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);margin-right:2px}
+  .sf-pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border:2px solid transparent;border-radius:999px;font-weight:700;font-size:13.5px;cursor:pointer}
+  .sf-pill .sf-dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .sf-pill .sf-count{background:rgba(255,255,255,.7);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;font-family:"IBM Plex Mono",monospace}
+  .sf-pill.codered{background:var(--codered);color:var(--codered-ink)}
+  .sf-pill.failing{background:var(--failing);color:var(--failing-ink)}
+  .sf-pill.insufficient{background:var(--insufficient);color:var(--insufficient-ink)}
+  .sf-pill.ontrack{background:var(--ontrack);color:var(--ontrack-ink)}
+  .sf-pill.achieved{background:var(--achieved);color:var(--achieved-ink)}
+  .sf-pill.all{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .sf-pill.active{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+  .sf-pill:active{transform:translateY(1px)}
+  .filter-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:20px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+  .filter-head .fh-t{font-weight:800;font-size:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .filter-head .fh-s{font-size:12.5px;color:var(--ink2);font-weight:600}
+  .prio-badge{display:inline-flex;align-items:center;gap:5px;background:#FFE3A3;color:#6B4E00;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;vertical-align:2px;margin-left:8px;white-space:nowrap}
+  .kr-topic-tag{font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+  .kr-obj{font-size:13px;color:var(--ink2);line-height:1.5;margin:0 0 6px;background:var(--surface2);border-radius:12px;padding:8px 10px}
+  .kr-obj span{font-weight:800;color:var(--ink);font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+  .filter-group{margin-top:18px}
+  .filter-group-head{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;background:var(--tc);color:var(--tc-ink);border-radius:16px;margin-bottom:10px}
+  .filter-group-head svg.ic{width:22px;height:22px;color:var(--tc-ink);opacity:.85;margin-top:2px}
+  .filter-group-head .tnum-sm{background:rgba(255,255,255,.6);color:var(--tc-ink)}
+  .fg-main{flex:1;min-width:0}
+  .fg-title{font-weight:800;font-size:15.5px;line-height:1.3;color:var(--tc-ink)}
+  .fg-obj{font-size:13px;line-height:1.5;color:var(--tc-ink);opacity:.92;margin-top:3px}
+  .fg-obj span{font-weight:800;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+  .dd-prio{background-color:#F3EFEA;color:var(--ink);border-color:var(--line)}
+  /* Dropdowns — pastel, pill, Apple rounded */
+  .dd{appearance:none;-webkit-appearance:none;width:100%;min-height:40px;border:1px solid transparent;border-radius:999px;padding:8px 34px 8px 14px;font-weight:600;font-size:13.5px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232C2C2E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;box-shadow:none}
+  .dd:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .dd-prog{background-color:#EAF0F8;color:#23405E;border-color:#D6E2F0}
+  .dd-status-codered{background-color:var(--codered);color:var(--codered-ink);border-color:transparent}
+  .dd-status-failing{background-color:var(--failing);color:var(--failing-ink);border-color:transparent}
+  .dd-status-insufficient{background-color:var(--insufficient);color:var(--insufficient-ink);border-color:transparent}
+  .dd-status-ontrack{background-color:var(--ontrack);color:var(--ontrack-ink);border-color:transparent}
+  .dd-status-achieved{background-color:var(--achieved);color:var(--achieved-ink);border-color:transparent}
+  .prog{display:flex;align-items:center;gap:6px}
+  .prog .val{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;min-width:52px;text-align:center}
+  .minibar{width:100%;height:6px;background:var(--surface2);border-radius:99px;overflow:hidden}
+  .minibar > div{height:100%;background:var(--tc,var(--accent));border-radius:99px}
+
+  /* ---------- Edit mode ---------- */
+  body.editing .view-only{display:none !important}
+  body:not(.editing) .edit-only{display:none !important}
+  .edit-fields{display:grid;gap:8px;margin-top:10px}
+  .edit-fields input[type="text"], .edit-fields textarea, .edit-fields select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-height:40px}
+  .edit-fields textarea{min-height:56px;resize:vertical}
+  .numrow{display:flex;gap:8px;flex-wrap:wrap}
+  .numrow label{font-size:12px;color:var(--ink2);display:flex;flex-direction:column;gap:3px;flex:1;min-width:86px}
+  .numrow input{padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);min-height:40px;width:100%}
+  .danger{border-color:#E8AFAF !important;color:#8B2E2E !important;background:#FDECEC !important}
+  .small-btn{min-height:38px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:13px}
+
+  /* ---------- Flow / help ---------- */
+  .flow{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;margin:24px 0 0;box-shadow:var(--shadow-sm)}
+  .flow h2{margin:0 0 10px;font-size:19px;font-weight:800}
+  .flow ol{margin:0;padding-left:20px}
+  .flow li{margin:6px 0;font-size:14px}
+  .flow p{font-size:14px;color:var(--ink2)}
+  .flow code{font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:var(--surface2);padding:2px 7px;border-radius:999px;color:var(--ink)}
+
+  /* ---------- Modal ---------- */
+  .modal{position:fixed;inset:0;background:rgba(44,44,46,.42);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal.open{display:flex}
+  .modal-box{background:var(--surface);border-radius:24px;max-width:640px;width:100%;max-height:86vh;display:flex;flex-direction:column;padding:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .modal-box h3{margin:0 0 8px;font-size:17px;font-weight:800}
+  .modal-box p{font-size:13px;color:var(--ink2);margin:0 0 10px}
+  .modal-box textarea{flex:1;min-height:220px;border:1px solid var(--line);border-radius:16px;padding:12px;font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--surface);color:var(--ink)}
+  .modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--btn);color:var(--btn-ink);padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px;z-index:60;transition:transform .25s;max-width:90vw;text-align:center;box-shadow:var(--shadow)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  /* ---------- Widget ---------- */
+  #widgetView{display:none}
+  html[data-hatch-view="widget"] #appView{display:none}
+  html[data-hatch-view="widget"] #widgetView{display:flex;flex-direction:column;justify-content:center;height:100vh;padding:14px;gap:4px}
+  #widgetView .w-big{font-size:34px;font-weight:900;line-height:1}
+  #widgetView .w-cap{font-size:12px;opacity:.75}
+  #widgetView .bar{margin-top:6px}
+  html[data-hatch-size="small"] #widgetView .w-extra{display:none}
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important} }
+  @media print{ .toolbar,.topic-actions,.prog button,.modal,.toast{display:none !important} body{background:#fff} }
+  @media (max-width:860px){
+    .topic-grid{grid-template-columns:1fr}
+    .topic-left .objective{max-width:none}
+    .kr-head{display:none}
+    section.topic{padding:18px}
+    .vision{padding:18px}
+  }
+  @media (max-width:560px){
+    .kr{grid-template-columns:44px 1fr;padding:12px}
+    .kr-controls{flex-direction:column;align-items:stretch}
+    .ctl{min-width:0}
+    .tnum-big{width:48px;height:48px;font-size:16px}
+    .toolbar{border-radius:18px}
+    .levelnav button{min-width:72px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= WIDGET ================= -->
+<section id="widgetView" aria-label="OKR widget">
+  <div class="w-cap">OKR Tháng 12/2026</div>
+  <div class="w-big" id="wPct">0%</div>
+  <div class="w-cap" id="wCounts">— KR hoàn thành</div>
+  <div class="bar"><div id="wBar" style="width:0%"></div></div>
+  <div class="w-cap w-extra" id="wAttn"></div>
+</section>
+
+<!-- ================= APP ================= -->
+<div id="appView" class="wrap">
+
+  <!-- Factor keys = phím chức năng -->
+  <div class="toolbar" role="toolbar" aria-label="Phím chức năng">
+    <div class="toolbar-row">
+      <span class="label">Phím chức năng</span>
+      <button class="fbtn primary" id="btnEdit" aria-pressed="false">✎ Sửa (Edit)</button>
+      <button class="fbtn" id="btnAddTopic">+ Topic</button>
+      <button class="fbtn" id="btnExport">⇩ Xuất JSON</button>
+      <button class="fbtn" id="btnImport">⇧ Nhập JSON</button>
+      <button class="fbtn" id="btnReset">↺ Reset</button>
+      <button class="fbtn" id="btnTheme">◐ Sáng / Tối</button>
+    </div>
+    <div class="toolbar-note" id="editHint">Chế độ xem: bấm vào 1 trạng thái ở dải lọc để xem toàn bộ KR thuộc trạng thái đó — <b>PRIORITY 1</b> tự xếp lên đầu. Đạt 100% tự chuyển Achieved, chọn Achieved tự đầy tiến độ, chọn Insufficient về 0%. Bật <b>Sửa</b> để sửa chữ, thêm / bớt KR và Topic.</div>
+  </div>
+
+  <!-- Level navigation: Dài hạn → Năm → Quý → Tháng -->
+  <nav class="levelnav" aria-label="Điều hướng theo tầng mục tiêu">
+    <button data-level="longterm">Dài hạn<span class="sub">Tầm nhìn 2030</span></button>
+    <button data-level="year">Năm<span class="sub">2026</span></button>
+    <button data-level="quarter">Quý<span class="sub">Q4/2026</span></button>
+    <button data-level="month" class="active">Tháng<span class="sub">12/2026 · xem hàng ngày</span></button>
+  </nav>
+  <p class="crumb" id="crumb"></p>
+
+  <!-- ===== VIEW: DÀI HẠN 2030 ===== -->
+  <div id="view-longterm" hidden>
+    <header class="vision">
+      <div class="vlabel">Tầng dài hạn · 2030</div>
+      <h1>Live a meaningful life and be happy.</h1>
+      <p class="obj">Objective 2030: Become a family man, know how to take care of my family.</p>
+      <div class="goals2030" id="goals2030"></div>
+    </header>
+    <p class="lvl-note">Trạng thái ở tầng này là tổng quan dài hạn — nó thay đổi nhờ OKR các tháng cộng dồn, không sửa trực tiếp tại đây. Mọi mục tiêu tháng / quý / năm đều phải map được vào 1 trong 6 mục này.</p>
+    <main id="longtermList"></main>
+  </div>
+
+  <!-- ===== VIEW: NĂM 2026 ===== -->
+  <div id="view-year" hidden>
+    <header class="vision">
+      <div class="vlabel">Tầng năm · 2026</div>
+      <h1>2026 — Năm nền móng</h1>
+      <p class="obj">Cưới, an cư tại Times City, và dựng hệ OKR hướng về 2030. Hệ OKR bắt đầu vận hành từ tháng 12/2026 — các tháng trước đó chưa có OKR trong hệ thống này.</p>
+    </header>
+    <main id="yearList"></main>
+  </div>
+
+  <!-- ===== VIEW: QUÝ Q4/2026 ===== -->
+  <div id="view-quarter" hidden>
+    <header class="vision">
+      <div class="vlabel">Tầng quý · Q4/2026</div>
+      <h1>Q4/2026 — Cưới &amp; ổn định tổ ấm</h1>
+      <p class="obj">Quý của đám cưới (28–29/11) và tháng đầu tiên sống chung tại Times City. Phần execute chi tiết nằm ở view Tháng 12.</p>
+    </header>
+    <main id="quarterList"></main>
+  </div>
+
+  <!-- ===== VIEW: THÁNG 12/2026 (mặc định) ===== -->
+  <div id="view-month">
+    <!-- Hero + topic index, Speed & Scale style -->
+    <header class="hero">
+      <h1><span class="hl">Tiến độ</span> Tháng 12/2026</h1>
+      <nav class="tindex" id="topicIndex" aria-label="Mục lục topic"></nav>
+    </header>
+
+    <!-- Daily summary strip -->
+    <div class="summary" id="summary"></div>
+    <div id="attentionBox"></div>
+
+    <!-- Status filter — bấm vào 1 trạng thái để lọc toàn bộ KR thuộc trạng thái đó -->
+    <div class="status-filter" id="statusFilter" aria-label="Lọc theo trạng thái"></div>
+
+    <!-- Tracker -->
+    <main id="tracker"></main>
+  </div>
+</div>
+
+<!-- Export / Import modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle">Dữ liệu OKR (JSON)</h3>
+    <p id="modalDesc"></p>
+    <textarea id="modalText" spellcheck="false"></textarea>
+    <div class="modal-actions">
+      <button class="fbtn primary" id="modalPrimary">Tải file .json</button>
+      <button class="fbtn" id="modalCopy">Copy JSON</button>
+      <button class="fbtn" id="modalClose">Đóng</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="fileInput" accept=".json,application/json" hidden>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= REFERENCE STYLE — per-topic colour + icon ================= */
+var PALETTE = [
+  { c:"#A9C7E8", ink:"#23405E" },  /* 1 pastel blue */
+  { c:"#F9E2A0", ink:"#6B5310" },  /* 2 pastel yellow */
+  { c:"#CDE8B0", ink:"#3D5A12" },  /* 3 pastel lime */
+  { c:"#A8D8B9", ink:"#1F4D33" },  /* 4 pastel mint */
+  { c:"#F9C5C5", ink:"#6E2B2B" },  /* 5 pastel rose */
+  { c:"#EBC9A8", ink:"#5E3A1A" },  /* 6 pastel peach-brown */
+  { c:"#D6C6E8", ink:"#3E2A5E" },  /* 7 pastel lavender */
+  { c:"#FFD6A5", ink:"#6B4310" },  /* 8 pastel orange */
+  { c:"#F8C8DC", ink:"#6E2B4A" },  /* 9 pastel pink */
+  { c:"#BDE0FE", ink:"#23405E" }   /* 10 pastel sky */
+];
+function pal(i){ return PALETTE[i % PALETTE.length]; }
+
+var ICON_PATHS = {
+  "truck": '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M15 8h4l3 5v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+  "heart-pulse": '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+  "heart": '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  "sprout": '<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4.1 1-4.9 2z"/>',
+  "users": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  "bot": '<path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
+  "compass": '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+  "wallet": '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',
+  "home": '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  "sliders": '<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',
+  "briefcase": '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'
+};
+function icon(name){
+  return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (ICON_PATHS[name] || ICON_PATHS["compass"]) + '</svg>';
+}
+var TOPIC_ICONS = ["truck","heart-pulse","heart","sprout","users","bot","compass","wallet","home","sliders"];
+var LONGTERM_ICONS = ["home","heart","wallet","compass","heart-pulse","briefcase"];
+
+/* ================= DATA — December 2026 OKRs (source of truth in page) ================= */
+var STATUSES = {
+  codered:     { label: "Code Red",    cls: "codered" },
+  failing:     { label: "Failing",     cls: "failing" },
+  insufficient:{ label: "Insufficient", cls: "insufficient" },
+  ontrack:     { label: "On Track",    cls: "ontrack" },
+  achieved:    { label: "Achieved",    cls: "achieved" }
+};
+var STATUS_ORDER = ["codered","failing","insufficient","ontrack","achieved"];
+
+var GOALS_2030 = [
+  { n:"2030 · 1", t:"Build dream house", d:"Mua nhà · mua xe · khu làm việc riêng" },
+  { n:"2030 · 2", t:"Build happy family", d:"Best father · vợ hạnh phúc · chăm bố mẹ 2 bên" },
+  { n:"2030 · 3", t:"Financial Security", d:"Thu nhập thụ động ≥100tr/tháng · tiết kiệm 3 tỷ + 1 nhà · quỹ học cho con" },
+  { n:"2030 · 4", t:"Family stories", d:"Du lịch nước ngoài 2 vợ chồng · nuôi dạy con · mục tiêu chung" },
+  { n:"2030 · 5", t:"Sức khoẻ", d:"Maintain healthy lifestyle" },
+  { n:"2030 · 6", t:"Làm chủ công việc", d:"Tuần làm việc 4h · career 2026–2030 · C-Level" }
+];
+
+function kr(text, type, current, target, unit, status, note){
+  return { text:text, type:type, current:current, target:target, unit:unit||"", status:status||"insufficient", note:note||"" };
+}
+function prioMax(){ return Math.max(1, (typeof data!=="undefined" && data && data.topics ? data.topics.length : 10)); }
+function topicPrioVal(t){ var p = parseInt(t && t.priority, 10); return (p>=1 && p<=prioMax()) ? p : 99; }
+function prioOptions(cur, emptyLabel){ var curS = (cur===undefined || cur===null) ? "" : String(cur); var html = '<option value=""'+(curS===""?" selected":"")+'>'+(emptyLabel||"—")+'</option>'; for(var p=1;p<=prioMax();p++){ html += '<option value="'+p+'"'+(curS===String(p)?" selected":"")+'>'+p+'</option>'; } return html; }
+function sortedTopics(){ return data.topics.map(function(t,ti){ return { t:t, ti:ti }; }).sort(function(a,b){ return (topicPrioVal(a.t)-topicPrioVal(b.t)) || (a.ti-b.ti); }); }
+/* Display number follows priority order: position in the priority-sorted list (1-based) */
+function topicNum(ti){ var order = sortedTopics(); for(var i=0;i<order.length;i++){ if(order[i].ti===ti) return i+1; } return ti+1; }
+var activeStatusFilter = null;
+var DEFAULT_DATA = {
+  period: "Tháng 12/2026",
+  topics: [
+    { title:"Sự nghiệp — GHN", map:"2030 · 6 Làm chủ công việc",
+      objective:"Lock bộ chỉ số + objectives tại GHN và xây trợ lý GHN riêng; ghi luôn hướng 2026–2030, track lên C-Level.",
+      krs:[
+        kr("Lock bộ chỉ số + objectives GHN (kèm hướng 2026–2030 → C-Level)","binary",0,1,"","insufficient"),
+        kr("Xây xong trợ lý GHN riêng, dùng được trong việc hàng ngày","binary",0,1,"","insufficient")
+      ]},
+    { title:"Sức khoẻ", map:"2030 · 5 Sức khoẻ",
+      objective:"Ngủ đúng giờ, lock gym + lịch ăn/tập, và xử lý các chỉ số từ khám tiền hôn nhân.",
+      krs:[
+        kr("Ngủ trong khung 23:00–24:00","count",0,31,"đêm","insufficient"),
+        kr("Tìm và lock phòng gym","binary",0,1,"","insufficient"),
+        kr("Lock lịch ăn + lịch tập","binary",0,1,"","insufficient"),
+        kr("Review chỉ số khám tiền hôn nhân → giải pháp + thay đổi lối sống","binary",0,1,"","insufficient")
+      ]},
+    { title:"Hôn nhân & gia đình", map:"2030 · 2 Happy family · 4 Family stories",
+      objective:"Ổn định đời sống sau cưới và chốt kế hoạch tương lai 3 năm, chi tiết cho 2027.",
+      krs:[
+        kr("Date night cố định 2 vợ chồng","count",0,4,"buổi","insufficient"),
+        kr("Chia việc nhà rõ ràng, vận hành ổn định","binary",0,1,"","insufficient"),
+        kr("Mua sắm nội thất còn thiếu cho nhà mới","percent",0,100,"%","insufficient"),
+        kr("Kế hoạch 3 năm + chi tiết 2027 (gồm du lịch nước ngoài 2 vợ chồng)","binary",0,1,"","insufficient")
+      ]},
+    { title:"Sự nghiệp riêng — Rosemary", map:"2030 · 3 Financial Security",
+      objective:"Tăng doanh số: campaign Noel, test ads và hoàn thiện cửa hàng offline.",
+      krs:[
+        kr("Chạy campaign Noel","binary",0,1,"","insufficient"),
+        kr("Test + đánh giá ads, chốt hướng chạy tiếp","binary",0,1,"","insufficient"),
+        kr("Hoàn thiện offline store","percent",0,100,"%","insufficient")
+      ]},
+    { title:"Bạn bè", map:"—",
+      objective:"Đang tạm dừng — chưa quyết làm trong tháng 12.",
+      krs:[
+        kr("Quyết định: làm trong tháng 12 hay dời sang tháng sau","binary",0,1,"","insufficient")
+      ]},
+    { title:"Kỹ năng cá nhân — Dùng AI", map:"2030 · 6 Làm chủ công việc",
+      objective:"Trở thành top trong việc dùng AI: unlock kỹ năng mới, tạo outcome có giá trị mà không tốn nhiều thời gian. (Bản KR đang chờ anh chốt)",
+      krs:[
+        kr("Hoàn thành việc qua AI","count",0,20,"việc","insufficient"),
+        kr("Unlock việc / kỹ năng mới nhờ AI","count",0,3,"việc mới","insufficient"),
+        kr("Xây xong framework nghiệm thu outcome khi làm việc với AI","binary",0,1,"","insufficient")
+      ]},
+    { title:"Trải nghiệm mới", map:"2030 · 4 Family stories",
+      objective:"Khám phá tiện ích Times City — nơi ở mới của 2 vợ chồng.",
+      krs:[
+        kr("Khám phá các tiện ích Times City","percent",0,100,"%","insufficient")
+      ]},
+    { title:"Tài chính", map:"2030 · 1 Dream house · 3 Financial Security",
+      objective:"Kiểm kê tài sản, chốt budget vợ chồng và mục tiêu tài chính; budget 2027 có dòng quỹ mua nhà/xe.",
+      krs:[
+        kr("Kiểm kê toàn bộ tài sản","binary",0,1,"","insufficient"),
+        kr("Chốt budget vợ chồng + mục tiêu tài chính (có quỹ mua nhà/xe)","binary",0,1,"","insufficient"),
+        kr("Định nghĩa mục tiêu thu nhập thụ động đầu tiên + chọn 1 kênh thử trong 2027","binary",0,1,"","insufficient")
+      ]},
+    { title:"Báo hiếu — Bố mẹ 2 bên", map:"2030 · 2 Happy family",
+      objective:"Chăm sóc bố mẹ 2 bên đều đặn trong tháng.",
+      krs:[
+        kr("Chăm bố vợ + hỗ trợ mẹ vợ 2 buổi tối/tuần","count",0,8,"buổi","insufficient"),
+        kr("Cún kết nối, hâm nóng quan hệ với bố mẹ + em gái Hoàng","percent",0,100,"%","insufficient")
+      ]},
+    { title:"Nâng cao / tối ưu hoá cuộc sống", map:"2030 · 1 Dream house",
+      objective:"Tối ưu đời sống ở nhà mới; các mục tiếp theo sẽ chốt dần trong tháng.",
+      krs:[
+        kr("Unpacking Times City","binary",1,1,"","achieved","Đã xong 01/12"),
+        kr("Chốt các mục tiếp theo cho topic này","binary",0,1,"","insufficient")
+      ]}
+  ]
+};
+
+var data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+var editing = false;
+
+/* ================= HIERARCHY LEVELS ================= */
+var LONGTERM = [
+  { title:"Build dream house", items:[
+    ["Mua nhà","insufficient"],["Mua xe","insufficient"],["Xây dựng khu làm việc riêng","insufficient"]]},
+  { title:"Build happy family", items:[
+    ["Become best father","insufficient"],["Make my wife happy — đám cưới 11/2026 đã xong","ontrack"],
+    ["Take care to my parents","ontrack"],["Take care to my parents wife","ontrack"]]},
+  { title:"Financial Security — passive income covers family daily life", items:[
+    ["Passive income ≥ 100tr / tháng","insufficient"],["Saving 3 tỷ + 1 house","insufficient"],["Build a learning fund for baby","insufficient"]]},
+  { title:"Tạo nên những câu chuyện đáng nhớ của cả gia đình", items:[
+    ["2 vợ chồng đi du lịch nước ngoài","insufficient"],["Nuôi dạy con cái, xây dựng tổ ấm","insufficient"],
+    ["2 đứa xây dựng mục tiêu chung — chính là round OKR 12/2026 này","ontrack"]]},
+  { title:"Sức khoẻ — Maintain healthy lifestyle", items:[["Maintain healthy lifestyle","ontrack"]]},
+  { title:"Làm chủ công việc — Tuần làm việc 4h", items:[
+    ["0. 2026–2030 Voi career","ontrack"],["C-Level","insufficient"]]}
+];
+var YEAR_MILESTONES = [
+  ["Đám cưới Huy Hoàng & Hải Anh — 28/11 Hà Nội, 29/11 Nhã Nam","achieved","Sự kiện lớn nhất năm 2026"],
+  ["Chuyển về sống chung tại Times City từ 24/11","achieved","An cư — nền cho dream house"],
+  ["Dựng hệ OKR cá nhân: neo 2030 → năm → quý → tháng","ontrack","Bắt đầu vận hành từ tháng 12/2026"],
+  ["Round OKR tháng 12/2026 — 10 topic","ontrack","Chi tiết ở view Tháng"]
+];
+var QUARTER_MILESTONES = [
+  ["Chuẩn bị + tổ chức đám cưới (tháng 10–11)","achieved","Tiệc Hà Nội 28/11 + tiệc nhà trai Nhã Nam 29/11"],
+  ["Hậu đám cưới: lễ lại mặt, chia phong bì, đếm tiền mừng","achieved","Xong cuối tháng 11/2026"],
+  ["Ổn định đời sống tại Times City","ontrack","Execute qua OKR tháng 12 — xem view Tháng"],
+  ["Chốt OKR tháng 12 + kế hoạch 2027","ontrack","Topic 3 (kế hoạch 2027) & topic 8 (budget 2027)"]
+];
+var LEVELS = { longterm:"Dài hạn 2030", year:"Năm 2026", quarter:"Quý Q4/2026", month:"Tháng 12/2026" };
+var currentLevel = "month";
+
+/* ================= HELPERS ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function krPct(k){ if(!k.target) return 0; return Math.max(0, Math.min(100, Math.round(k.current/k.target*100))); }
+function krDone(k){ return k.current >= k.target && k.target > 0; }
+function fmtVal(k){
+  if(k.type==="binary") return krDone(k) ? "Xong" : "Chưa xong";
+  if(k.type==="percent") return k.current + "%";
+  return k.current + "/" + k.target + (k.unit ? " " + k.unit : "");
+}
+function allKrs(){ var out=[]; data.topics.forEach(function(t,ti){ t.krs.forEach(function(k,ki){ out.push({t:t,ti:ti,k:k,ki:ki}); }); }); return out; }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 2600); }
+function topicStyle(i){ var p = pal(i); return 'style="--tc:'+p.c+';--tc-ink:'+p.ink+'"'; }
+
+/* ================= RENDER ================= */
+function renderGoals(){
+  $("goals2030").innerHTML = GOALS_2030.map(function(g, gi){
+    return '<div class="g2030" '+topicStyle(gi)+'><div class="n">'+esc(g.n)+'</div><div class="t">'+esc(g.t)+'</div><div class="d">'+esc(g.d)+'</div></div>';
+  }).join("");
+}
+
+function renderIndex(){
+  $("topicIndex").innerHTML = sortedTopics().map(function(e){
+    var t = e.t, ti = e.ti;
+    return '<a href="#topic-'+ti+'" '+topicStyle(ti)+'><span class="tnum-sm">'+topicNum(ti)+'.0</span> '+esc(t.title)+' '+icon(TOPIC_ICONS[ti % TOPIC_ICONS.length])+'</a>';
+  }).join("");
+}
+
+function renderSummary(){
+  var list = allKrs();
+  var total = list.length;
+  var done = list.filter(function(x){ return krDone(x.k); }).length;
+  var attn = list.filter(function(x){ return x.k.status==="codered" || x.k.status==="failing"; });
+  var started = list.filter(function(x){ return !krDone(x.k) && (x.k.current>0 || x.k.status==="ontrack" || x.k.status==="failing" || x.k.status==="codered"); }).length;
+  var pct = total ? Math.round(list.reduce(function(s,x){ return s+krPct(x.k); },0)/total) : 0;
+  $("summary").innerHTML =
+    '<div class="stat"><div class="big">'+pct+'%</div><div class="cap">Tiến độ chung · '+esc(data.period)+'</div><div class="bar"><div style="width:'+pct+'%"></div></div></div>' +
+    '<div class="stat"><div class="big">'+done+'/'+total+'</div><div class="cap">KR Achieved (đã xong)</div></div>' +
+    '<div class="stat"><div class="big">'+started+'</div><div class="cap">KR đang làm (chưa xong)</div></div>' +
+    '<div class="stat"><div class="big" style="color:#7B1F1F">'+attn.length+'</div><div class="cap">KR Code Red / Failing</div></div>';
+  if(attn.length){
+    $("attentionBox").innerHTML = '<div class="stat" style="margin-top:12px"><div class="cap" style="font-weight:700;color:#7B1F1F">CODE RED / FAILING — CẦN CHÚ Ý, BẤM ĐỂ NHẢY XUỐNG ĐÚNG MỤC</div><ul class="attention-list">' +
+      attn.map(function(x){ return '<li><a href="#topic-'+x.ti+'"><span class="mono">'+topicNum(x.ti)+'.'+(x.ki+1)+'</span> '+esc(x.k.text)+' — '+esc(x.t.title)+'</a></li>'; }).join("") + '</ul></div>';
+  } else { $("attentionBox").innerHTML = ""; }
+  /* widget */
+  $("wPct").textContent = pct + "%";
+  $("wBar").style.width = pct + "%";
+  $("wCounts").textContent = done + "/" + total + " KR Achieved · " + esc(data.period);
+  $("wAttn").textContent = attn.length ? attn.length + " KR Code Red / Failing" : "Không có KR Code Red / Failing";
+}
+
+function statusBadge(k, ti, ki){
+  var s = STATUSES[k.status] || STATUSES.insufficient;
+  return '<span class="badge '+s.cls+'">'+esc(s.label)+'</span>';
+}
+function statusOptions(k){
+  return STATUS_ORDER.map(function(key){
+    return '<option value="'+key+'"'+(k.status===key?" selected":"")+'>'+STATUSES[key].label+'</option>';
+  }).join("");
+}
+function renderStatusFilter(){
+  var el = $("statusFilter");
+  if(!el) return;
+  var list = allKrs();
+  var html = '<span class="sf-label">Lọc:</span>';
+  html += '<button type="button" class="sf-pill all'+(activeStatusFilter===null?" active":"")+'" data-filter="">Tất cả<span class="sf-count">'+list.length+'</span></button>';
+  html += STATUS_ORDER.map(function(key){
+    var s = STATUSES[key];
+    var n = list.filter(function(x){ return x.k.status===key; }).length;
+    var dotVar = key==="codered" ? "var(--codered-dot)" : key==="failing" ? "var(--failing-dot)" : key==="insufficient" ? "var(--insufficient-dot)" : key==="ontrack" ? "var(--ontrack-dot)" : "var(--achieved-dot)";
+    return '<button type="button" class="sf-pill '+s.cls+(activeStatusFilter===key?" active":"")+'" data-filter="'+key+'" aria-pressed="'+(activeStatusFilter===key)+'"><span class="sf-dot" style="background:'+dotVar+'"></span>'+esc(s.label)+'<span class="sf-count">'+n+'</span></button>';
+  }).join("");
+  el.innerHTML = html;
+}
+function statusSelect(k, ti, ki){
+  return '<select data-field="status" data-ti="'+ti+'" data-ki="'+ki+'" aria-label="Trạng thái">'+statusOptions(k)+'</select>';
+}
+/* View-mode dropdowns — pastel, same rules as before */
+function statusDropdown(k, ti, ki){
+  var cls = (STATUSES[k.status] || STATUSES.insufficient).cls;
+  return '<div class="ctl"><label for="st-'+ti+'-'+ki+'">Trạng thái</label><select id="st-'+ti+'-'+ki+'" class="dd dd-status-'+cls+'" data-field="status" data-ti="'+ti+'" data-ki="'+ki+'" aria-label="Trạng thái">'+statusOptions(k)+'</select></div>';
+}
+function progDropdown(k, ti, ki){
+  var opts = "";
+  if(k.type==="binary"){
+    opts = '<option value="0"'+(k.current===0?" selected":"")+'>○ Chưa xong — 0%</option><option value="1"'+(k.current>=1?" selected":"")+'>● Achieved — 100%</option>';
+  } else if(k.type==="percent"){
+    for(var p=0;p<=100;p+=10){ opts += '<option value="'+p+'"'+(k.current===p?" selected":"")+'>'+p+'%'+(p===100?" — Achieved":"")+'</option>'; }
+    if([0,10,20,30,40,50,60,70,80,90,100].indexOf(k.current)===-1){ opts += '<option value="'+k.current+'" selected>'+k.current+'%</option>'; }
+  } else {
+    var max = Math.max(0, Math.floor(k.target||0));
+    for(var v=0; v<=max; v++){
+      var pct = max? Math.round(v/max*100):0;
+      opts += '<option value="'+v+'"'+(k.current===v?" selected":"")+'>'+v+'/'+max+(k.unit?' '+esc(k.unit):'')+' — '+pct+'%</option>';
+    }
+    if(k.current>max || k.current!==Math.floor(k.current)){ opts += '<option value="'+k.current+'" selected>'+esc(fmtVal(k))+'</option>'; }
+    if(max===0){ opts = '<option value="0" selected>0</option>'; }
+  }
+  return '<div class="ctl"><label for="pg-'+ti+'-'+ki+'">Tiến độ</label><select id="pg-'+ti+'-'+ki+'" class="dd dd-prog" data-field="current" data-ti="'+ti+'" data-ki="'+ki+'" aria-label="Tiến độ">'+opts+'</select></div>';
+}
+
+function topicPrioDropdown(t, ti){
+  var opts = prioOptions(t.priority, "—");
+  return '<div class="ctl view-only" style="max-width:200px;margin-top:14px"><label for="tp-'+ti+'">PRIORITY</label><select id="tp-'+ti+'" class="dd dd-prio" data-tfield="priority" data-ti="'+ti+'" aria-label="PRIORITY">'+opts+'</select></div>';
+}
+function topicPrioBadge(t){
+  var v = topicPrioVal(t);
+  if(v===1) return '<span class="prio-badge">★ PRIORITY 1</span>';
+  if(v>=2 && v<=prioMax()) return '<span class="prio-badge" style="background:var(--surface2);color:var(--ink)">PRIORITY '+v+'</span>';
+  return '';
+}
+function krCard(t, ti, k, ki, showTopic){
+  var html = '<div class="kr"><div class="kr-circle">'+topicNum(ti)+'.'+(ki+1)+'</div><div class="kr-main">' +
+    (showTopic ? '<div class="kr-topic-tag view-only">'+topicNum(ti)+'.0 · '+esc(t.title)+topicPrioBadge(t)+'</div><div class="kr-obj view-only"><span>Objective</span> · '+esc(t.objective)+'</div>' : '') +
+    '<div class="kr-text view-only">'+esc(k.text)+'</div>' +
+    (k.note ? '<div class="kr-sub view-only">'+esc(k.note)+'</div>' : '') +
+    '<div class="minibar view-only" style="margin-top:9px"><div style="width:'+krPct(k)+'%"></div></div>' +
+    '<div class="kr-controls view-only">' + progDropdown(k, ti, ki) + statusDropdown(k, ti, ki) + '</div>' +
+    '<div class="edit-only edit-fields">' +
+      '<input type="text" data-field="text" data-ti="'+ti+'" data-ki="'+ki+'" value="'+esc(k.text)+'" aria-label="Nội dung KR">' +
+      '<input type="text" data-field="note" data-ti="'+ti+'" data-ki="'+ki+'" value="'+esc(k.note||"")+'" placeholder="Ghi chú (không bắt buộc)" aria-label="Ghi chú">' +
+      '<div class="numrow">' +
+        '<label>Đã đạt<input type="number" min="0" step="any" data-field="current" data-ti="'+ti+'" data-ki="'+ki+'" value="'+k.current+'"></label>' +
+        '<label>Mục tiêu<input type="number" min="0" step="any" data-field="target" data-ti="'+ti+'" data-ki="'+ki+'" value="'+k.target+'"></label>' +
+        '<label>Đơn vị<input type="text" data-field="unit" data-ti="'+ti+'" data-ki="'+ki+'" value="'+esc(k.unit||"")+'" placeholder="việc, buổi…"></label>' +
+        '<label>Loại<select data-field="type" data-ti="'+ti+'" data-ki="'+ki+'">' +
+          '<option value="count"'+(k.type==="count"?" selected":"")+'>Đếm số</option>' +
+          '<option value="binary"'+(k.type==="binary"?" selected":"")+'>Xong / chưa</option>' +
+          '<option value="percent"'+(k.type==="percent"?" selected":"")+'>Phần trăm %</option>' +
+        '</select></label>' +
+      '</div>' +
+      '<label style="font-size:12px;color:var(--ink2)">Trạng thái</label>' + statusSelect(k, ti, ki) +
+      '<div><button class="small-btn danger" data-act="del-kr" data-ti="'+ti+'" data-ki="'+ki+'">Xoá KR này</button></div>' +
+    '</div>' +
+    '</div></div>';
+  return html;
+}
+function sortedEntries(t){
+  return t.krs.map(function(k, ki){ return { k:k, ki:ki }; });
+}
+
+function renderTracker(){
+  /* Filtered view — toàn bộ KR thuộc trạng thái đang chọn, Priority 1 lên đầu */
+  if(activeStatusFilter && !editing){
+    var s = STATUSES[activeStatusFilter];
+    var matched = allKrs().filter(function(x){ return x.k.status===activeStatusFilter; });
+    matched.sort(function(a,b){ return (topicPrioVal(a.t)-topicPrioVal(b.t)) || (a.ti-b.ti) || (a.ki-b.ki); });
+    var fh = '<div class="filter-head"><div><div class="fh-t"><span class="badge '+s.cls+'">'+esc(s.label)+'</span> '+matched.length+' Key Result</div><div class="fh-s">PRIORITY 1 xếp trên đầu · mỗi KR vẫn nằm dưới Objective của nó · bấm Tất cả để bỏ lọc</div></div><button type="button" class="small-btn" data-filter="">✕ Bỏ lọc</button></div>';
+    if(!matched.length){
+      $("tracker").innerHTML = fh + '<section class="topic"><p style="margin:0;color:var(--ink2);font-weight:600">Chưa có KR nào ở trạng thái này.</p></section>';
+      return;
+    }
+    var groups = []; var seen = {};
+    matched.forEach(function(x){ if(!seen[x.ti]){ seen[x.ti]=groups.length; groups.push({t:x.t, ti:x.ti, items:[]}); } groups[seen[x.ti]].items.push(x); });
+    var groupedHtml = groups.map(function(g){
+      return '<div class="filter-group" '+topicStyle(g.ti)+'><div class="filter-group-head"><span class="tnum-sm">'+topicNum(g.ti)+'.0</span><div class="fg-main"><div class="fg-title">'+esc(g.t.title)+topicPrioBadge(g.t)+'</div><div class="fg-obj"><span>Objective</span> · '+esc(g.t.objective)+'</div></div>'+icon(TOPIC_ICONS[g.ti % TOPIC_ICONS.length])+'</div>' + g.items.map(function(x){ return krCard(x.t, x.ti, x.k, x.ki, false); }).join("") + '</div>';
+    }).join("");
+    $("tracker").innerHTML = fh + '<section class="topic"><div class="kr-head"><span>Key Result</span><span>'+matched.length+' KR · '+groups.length+' Objective</span></div>' + groupedHtml + '</section>';
+    return;
+  }
+  var html = "";
+  sortedTopics().forEach(function(entry){
+    var t = entry.t, ti = entry.ti;
+    var pct = t.krs.length ? Math.round(t.krs.reduce(function(s,k){ return s+krPct(k); },0)/t.krs.length) : 0;
+    html += '<section class="topic" id="topic-'+ti+'" '+topicStyle(ti)+'><div class="topic-grid">';
+    html += '<div class="topic-left">' +
+      '<div class="sec-head"><span class="tnum-big">'+topicNum(ti)+'.0</span><h2 class="view-only">'+esc(t.title)+topicPrioBadge(t)+'</h2>'+icon(TOPIC_ICONS[ti % TOPIC_ICONS.length])+'</div>' +
+      '<p class="objective view-only">'+esc(t.objective)+'</p>' +
+      '<div class="edit-only edit-fields">' +
+        '<input type="text" data-tfield="title" data-ti="'+ti+'" value="'+esc(t.title)+'" aria-label="Tên topic">' +
+        '<textarea data-tfield="objective" data-ti="'+ti+'" aria-label="Objective">'+esc(t.objective)+'</textarea>' +
+        '<input type="text" data-tfield="map" data-ti="'+ti+'" value="'+esc(t.map||"")+'" aria-label="Map mục tiêu 2030" placeholder="Map 2030, vd: 2030 · 2 Happy family">' +
+        '<label style="font-size:12px;color:var(--ink2);font-weight:600">PRIORITY<select data-tfield="priority" data-ti="'+ti+'" aria-label="PRIORITY">' +
+          prioOptions(t.priority, "—") +
+        '</select></label>' +
+      '</div>' +
+      '<div class="topic-meta"><span class="map">↗ Map: '+esc(t.map||"—")+'</span></div>' +
+      topicPrioDropdown(t, ti) +
+      '<div class="topic-pct"><span class="n">'+pct+'%</span></div>' +
+      '<div class="bar"><div style="width:'+pct+'%"></div></div>' +
+      '<div class="topic-actions edit-only"><button class="small-btn danger" data-act="del-topic" data-ti="'+ti+'">Xoá topic</button></div>' +
+      '</div>';
+    html += '<div class="topic-right"><div class="kr-head"><span>Key Result</span></div>';
+    sortedEntries(t).forEach(function(e){ html += krCard(t, ti, e.k, e.ki, false); });
+    html += '<div class="edit-only" style="padding:12px 0 10px"><button class="small-btn" data-act="add-kr" data-ti="'+ti+'">+ Thêm KR vào topic này</button></div>';
+    html += '</div></div></section>';
+  });
+  $("tracker").innerHTML = html;
+}
+
+function badgeStatic(status){
+  var s = STATUSES[status] || STATUSES.insufficient;
+  return '<span class="badge '+s.cls+'">'+esc(s.label)+'</span>';
+}
+function renderLongterm(){
+  $("longtermList").innerHTML = LONGTERM.map(function(g, gi){
+    var rows = g.items.map(function(it, ii){
+      return '<div class="milestone"><div class="kr-circle sm">'+(gi+1)+'.'+(ii+1)+'</div><div class="mt">'+esc(it[0])+'</div><div>'+badgeStatic(it[1])+'</div></div>';
+    }).join("");
+    return '<section class="topic" '+topicStyle(gi)+'><div class="sec-head"><span class="tnum-big">'+(gi+1)+'.0</span><h2>'+esc(g.title)+'</h2>'+icon(LONGTERM_ICONS[gi % LONGTERM_ICONS.length])+'</div>'+rows+'</section>';
+  }).join("");
+}
+function milestoneSection(title, objective, list){
+  var rows = list.map(function(m){
+    return '<div class="milestone"><div class="mt">'+esc(m[0])+(m[2] ? '<div class="md">'+esc(m[2])+'</div>' : '')+'</div><div>'+badgeStatic(m[1])+'</div></div>';
+  }).join("");
+  return '<section class="topic" '+topicStyle(0)+'><h2 class="sec-title">'+esc(title)+'</h2><p class="objective" style="color:var(--ink2);margin:0 0 6px;font-size:14px">'+esc(objective)+'</p>'+rows+'</section>';
+}
+function rollupSection(title){
+  var rows = sortedTopics().map(function(e){
+    var t = e.t, ti = e.ti;
+    var pct = t.krs.length ? Math.round(t.krs.reduce(function(s,k){ return s+krPct(k); },0)/t.krs.length) : 0;
+    return '<div class="milestone" '+topicStyle(ti)+'><div class="kr-circle sm">'+topicNum(ti)+'.0</div><div class="mt">'+esc(t.title)+topicPrioBadge(t)+'<div class="md">'+pct+'% · '+t.krs.filter(krDone).length+'/'+t.krs.length+' KR xong</div></div><div class="minibar" style="width:110px;flex:none"><div style="width:'+pct+'%"></div></div></div>';
+  }).join("");
+  return '<section class="topic" '+topicStyle(0)+'><h2 class="sec-title">'+esc(title)+'</h2><p class="objective" style="color:var(--ink2);margin:0 0 6px;font-size:14px">Tự động cộng dồn từ OKR tháng 12/2026 — sửa ở view Tháng.</p>'+rows+'</section>';
+}
+function renderUpper(){
+  renderLongterm();
+  $("yearList").innerHTML =
+    milestoneSection("Mốc chính của năm 2026", "Những gì định hình năm 2026, trước khi hệ OKR tháng bắt đầu.", YEAR_MILESTONES) +
+    rollupSection("Điểm khởi đầu: tiến độ tháng 12/2026");
+  $("quarterList").innerHTML =
+    milestoneSection("Mốc chính của Q4/2026", "Đám cưới + tháng đầu ổn định tổ ấm.", QUARTER_MILESTONES) +
+    rollupSection("Tiến độ execute trong quý (từ tháng 12)");
+}
+function switchLevel(level){
+  currentLevel = level;
+  ["longterm","year","quarter","month"].forEach(function(l){
+    $("view-"+l).hidden = l !== level;
+    document.querySelector('[data-level="'+l+'"]').classList.toggle("active", l === level);
+  });
+  var trail = { longterm:"<b>Dài hạn 2030</b>", year:"Dài hạn 2030 → <b>Năm 2026</b>", quarter:"Dài hạn 2030 → Năm 2026 → <b>Quý Q4/2026</b>", month:"Dài hạn 2030 → Năm 2026 → Quý Q4/2026 → <b>Tháng 12/2026</b>" };
+  $("crumb").innerHTML = "Đang xem: " + trail[level];
+  window.scrollTo({ top: 0 });
+}
+document.querySelectorAll("[data-level]").forEach(function(b){
+  b.addEventListener("click", function(){ switchLevel(b.dataset.level); });
+});
+
+function render(){ renderGoals(); renderIndex(); renderSummary(); renderStatusFilter(); renderTracker(); renderUpper(); }
+
+/* ================= ACTIONS ================= */
+function stepFor(k){ return k.type==="percent" ? 10 : 1; }
+document.addEventListener("click", function(e){
+  var fb = e.target.closest("[data-filter]");
+  if(fb){
+    var f = fb.dataset.filter;
+    activeStatusFilter = f ? (activeStatusFilter===f ? null : f) : null;
+    if(editing && activeStatusFilter){ editing=false; document.body.classList.remove("editing"); var eb=$("btnEdit"); if(eb){ eb.classList.remove("on"); eb.setAttribute("aria-pressed","false"); eb.textContent="✎ Sửa (Edit)"; } }
+    render();
+    var tr = $("tracker"); if(tr) tr.scrollIntoView({behavior:"smooth", block:"start"});
+    if(activeStatusFilter) toast("Đang lọc: " + STATUSES[activeStatusFilter].label);
+    return;
+  }
+  var b = e.target.closest("[data-act]"); if(!b) return;
+  var ti = +b.dataset.ti, ki = +b.dataset.ki, act = b.dataset.act;
+  if(act==="plus" || act==="minus"){
+    var k = data.topics[ti].krs[ki];
+    k.current = Math.max(0, Math.min(k.target, k.current + (act==="plus"? stepFor(k) : -stepFor(k))));
+    if(krDone(k)) k.status = "achieved"; else if(k.status==="achieved") k.status = "ontrack";
+    if(k.current>0 && k.status==="insufficient") k.status = "ontrack";
+    render();
+  }
+  if(act==="cycle" && !editing){
+    var k2 = data.topics[ti].krs[ki];
+    var idx = STATUS_ORDER.indexOf(k2.status);
+    k2.status = STATUS_ORDER[(idx+1) % STATUS_ORDER.length];
+    render(); toast("Đã đổi trạng thái: " + STATUSES[k2.status].label + ". Nhớ Xuất JSON để lưu vào GitHub.");
+  }
+  if(act==="add-kr"){ data.topics[ti].krs.push(kr("KR mới — sửa nội dung tại đây","count",0,1,"","insufficient")); render(); }
+  if(act==="del-kr"){ data.topics[ti].krs.splice(ki,1); render(); }
+  if(act==="del-topic"){ data.topics.splice(ti,1); render(); }
+});
+
+document.addEventListener("change", function(e){
+  var el = e.target;
+  if(el.dataset.tfield){
+    var _tf = el.dataset.tfield;
+    data.topics[+el.dataset.ti][_tf] = el.value;
+    if(_tf==="priority"){ render(); if(!editing) toast(el.value ? ("Đã đặt PRIORITY " + el.value + (el.value==="1" ? " — xếp lên đầu." : "")) : "Đã bỏ PRIORITY."); return; }
+    if(_tf!=="objective") renderSummary();
+    return;
+  }
+  if(el.dataset.field){
+    var k = data.topics[+el.dataset.ti].krs[+el.dataset.ki], f = el.dataset.field;
+    if(f==="current" || f==="target") k[f] = parseFloat(el.value) || 0;
+    else k[f] = el.value;
+    /* Same rules as before, now driven by the dropdowns */
+    if(f==="current"){
+      k.current = Math.max(0, Math.min(k.target, k.current));
+      if(krDone(k)) k.status = "achieved";
+      else if(k.status==="achieved") k.status = "ontrack";
+      if(k.current>0 && k.status==="insufficient") k.status = "ontrack";
+      if(k.current===0 && k.status!=="codered") k.status = "insufficient";
+    }
+    if(f==="status"){
+      if(k.status==="achieved") k.current = k.target;
+      if(k.status==="insufficient" && !editing) k.current = 0;
+    }
+    if(f==="type"){ if(k.type==="binary"){ k.target=1; k.current = k.current>0?1:0; } if(k.type==="percent"){ k.target=100; } }
+    render();
+    if(!editing && (f==="current" || f==="status")) toast("Đã cập nhật — nhớ Xuất JSON để lưu vào GitHub.");
+  }
+});
+
+/* Toolbar */
+$("btnEdit").addEventListener("click", function(){
+  editing = !editing;
+  document.body.classList.toggle("editing", editing);
+  this.classList.toggle("on", editing);
+  this.setAttribute("aria-pressed", editing);
+  this.textContent = editing ? "✓ Đang sửa — bấm để xong" : "✎ Sửa (Edit)";
+  $("editHint").innerHTML = editing
+    ? "Đang ở <b>chế độ sửa</b>: sửa chữ, số mục tiêu, trạng thái; thêm / bớt KR và Topic. Sửa xong bấm <b>Xuất JSON</b> để lấy file commit lên GitHub."
+    : 'Chế độ xem: bấm vào 1 trạng thái ở dải lọc để xem toàn bộ KR thuộc trạng thái đó — <b>PRIORITY 1</b> tự xếp lên đầu. Đạt 100% tự chuyển Achieved, chọn Achieved tự đầy tiến độ, chọn Insufficient về 0%. Bật <b>Sửa</b> để sửa chữ, thêm / bớt KR và Topic.';
+});
+$("btnAddTopic").addEventListener("click", function(){
+  if(!editing) $("btnEdit").click();
+  data.topics.push({ title:"Topic mới", map:"—", objective:"Objective — sửa tại đây.", priority:"", krs:[ kr("KR mới — sửa nội dung tại đây","count",0,1,"","insufficient") ] });
+  render();
+  var el = $("topic-" + (data.topics.length-1)); if(el) el.scrollIntoView({behavior:"smooth"});
+});
+$("btnReset").addEventListener("click", function(){
+  data = JSON.parse(JSON.stringify(DEFAULT_DATA)); render(); toast("Đã reset về dữ liệu gốc tháng 12/2026.");
+});
+$("btnTheme").addEventListener("click", function(){
+  var cur = document.documentElement.dataset.theme;
+  if(!cur) cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+});
+
+/* Export / Import */
+var modalMode = "export";
+function openModal(mode){
+  modalMode = mode;
+  $("modal").classList.add("open");
+  if(mode==="export"){
+    $("modalTitle").textContent = "Xuất JSON — file dữ liệu OKR";
+    $("modalDesc").textContent = "Tải file này rồi commit vào repo GitHub (hoặc gửi cho Rumi push giúp) để lưu thay đổi lâu dài.";
+    $("modalPrimary").textContent = "Tải file .json";
+    $("modalText").value = JSON.stringify(data, null, 2);
+    $("modalText").readOnly = true;
+  } else {
+    $("modalTitle").textContent = "Nhập JSON — nạp dữ liệu OKR";
+    $("modalDesc").textContent = "Dán nội dung JSON vào đây rồi bấm Nạp dữ liệu, hoặc chọn file .json từ máy.";
+    $("modalPrimary").textContent = "Nạp dữ liệu";
+    $("modalText").value = "";
+    $("modalText").readOnly = false;
+  }
+}
+$("btnExport").addEventListener("click", function(){ openModal("export"); });
+$("btnImport").addEventListener("click", function(){ openModal("import"); });
+$("modalClose").addEventListener("click", function(){ $("modal").classList.remove("open"); });
+$("modal").addEventListener("click", function(e){ if(e.target===this) this.classList.remove("open"); });
+$("modalCopy").addEventListener("click", function(){
+  $("modalText").select();
+  if(navigator.clipboard) navigator.clipboard.writeText($("modalText").value).then(function(){ toast("Đã copy JSON."); });
+  else { document.execCommand("copy"); toast("Đã copy JSON."); }
+});
+$("modalPrimary").addEventListener("click", function(){
+  if(modalMode==="export"){
+    var blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "okr-thang-12-2026.json"; a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    toast("Đã tải file JSON. Commit file này lên GitHub để lưu.");
+  } else {
+    try {
+      var parsed = JSON.parse($("modalText").value);
+      if(!parsed.topics || !Array.isArray(parsed.topics)) throw new Error("bad");
+      data = parsed; render(); $("modal").classList.remove("open"); toast("Đã nạp dữ liệu mới.");
+    } catch(err){ toast("JSON chưa hợp lệ — kiểm tra lại nội dung đã dán."); }
+  }
+});
+$("fileInput").addEventListener("change", function(){
+  var f = this.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    try { var parsed = JSON.parse(r.result); if(!parsed.topics) throw new Error("bad"); data = parsed; render(); toast("Đã nạp dữ liệu từ file."); }
+    catch(err){ toast("File JSON chưa hợp lệ."); }
+  };
+  r.readAsText(f); this.value = "";
+});
+
+render();
+switchLevel("month");
+</script>
+</body>
+</html>
