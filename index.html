@@ -27,6 +27,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
   :root{
     --bg:#FAF7F4; --surface:#ffffff; --surface2:#F3EFEA; --ink:#2C2C2E; --ink2:#6E6E73; --line:#E9E2DA;
@@ -78,6 +81,13 @@
   .toolbar .fbtn.on{background:var(--insufficient);border-color:transparent;color:var(--insufficient-ink)}
   .fbtn:active{transform:translateY(1px)}
   .toolbar-note{font-size:12.5px;color:var(--ink2);margin-top:9px}
+  .sync-status{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);font-weight:700;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+  .sync-status .sync-dot{width:9px;height:9px;border-radius:50%;background:#C7B299;flex:none}
+  .sync-status.saving .sync-dot{background:var(--insufficient-dot)}
+  .sync-status.synced{background:var(--ontrack);color:var(--ontrack-ink);border-color:transparent}
+  .sync-status.synced .sync-dot{background:var(--ontrack-dot)}
+  .sync-status.error{background:var(--codered);color:var(--codered-ink);border-color:transparent}
+  .sync-status.error .sync-dot{background:var(--codered-dot)}
   .toolbar-note b{color:var(--ink)}
 
   /* ---------- Level navigation — segmented, Apple rounded ---------- */
@@ -296,8 +306,9 @@
       <button class="fbtn" id="btnImport">⇧ Nhập JSON</button>
       <button class="fbtn" id="btnReset">↺ Reset</button>
       <button class="fbtn" id="btnTheme">◐ Sáng / Tối</button>
+      <span class="sync-status" id="syncStatus" role="status" aria-live="polite"><span class="sync-dot"></span><span id="syncStatusText">Đồng bộ: đang kết nối…</span></span>
     </div>
-    <div class="toolbar-note" id="editHint">Chế độ xem: bấm vào 1 trạng thái ở dải lọc để xem toàn bộ KR thuộc trạng thái đó — <b>PRIORITY 1</b> tự xếp lên đầu. Đạt 100% tự chuyển Achieved, chọn Achieved tự đầy tiến độ, chọn Insufficient về 0%. Bật <b>Sửa</b> để sửa chữ, thêm / bớt KR và Topic.</div>
+    <div class="toolbar-note" id="editHint">Chế độ xem: bấm vào 1 trạng thái ở dải lọc để xem toàn bộ KR thuộc trạng thái đó — <b>PRIORITY 1</b> tự xếp lên đầu. Đạt 100% tự chuyển Achieved, chọn Achieved tự đầy tiến độ, chọn Insufficient về 0%. Bật <b>Sửa</b> để sửa chữ, thêm / bớt KR và Topic. Mọi thay đổi <b>tự lưu &amp; đồng bộ tức thì qua Firebase</b> — mở link này trên điện thoại hay máy khác sẽ thấy dữ liệu mới nhất; Xuất / Nhập JSON chỉ còn là bản sao lưu.</div>
   </div>
 
   <!-- Level navigation: Dài hạn → Năm → Quý → Tháng -->
@@ -515,6 +526,92 @@ var DEFAULT_DATA = {
 
 var data = JSON.parse(JSON.stringify(DEFAULT_DATA));
 var editing = false;
+
+/* ================= FIREBASE REALTIME SYNC =================
+   Project: okr-tracker (Spark) · Realtime Database (Singapore)
+   Rules: chỉ tài khoản đăng nhập mới đọc/ghi (auth != null) -> đăng nhập ẩn danh.
+   Mọi thay đổi tự lưu lên Firebase ngay; thiết bị khác mở link sẽ nhận bản mới nhất.
+   Xuất / Nhập JSON chỉ còn là bản sao lưu thủ công. */
+var firebaseConfig = {
+  apiKey: "AIzaSyCnzHt3cUijzCdFoy1ApwvMt0XjkFS5rKw",
+  authDomain: "okr-tracker-6fa31.firebaseapp.com",
+  databaseURL: "https://okr-tracker-6fa31-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "okr-tracker-6fa31",
+  storageBucket: "okr-tracker-6fa31.firebasestorage.app",
+  messagingSenderId: "250769250012",
+  appId: "1:250769250012:web:877246d70eca61aff04619"
+};
+var fbRef = null, fbReady = false, fbApplyingRemote = false, fbSaveTimer = null, fbPendingRemote = null;
+function setSyncStatus(state, text){
+  var el = document.getElementById("syncStatus"), tx = document.getElementById("syncStatusText");
+  if(!el || !tx) return;
+  el.classList.remove("saving","synced","error");
+  if(state) el.classList.add(state);
+  tx.textContent = text;
+}
+function scheduleSave(){
+  if(!fbReady || fbApplyingRemote) return;
+  setSyncStatus("saving", "Đồng bộ: đang lưu…");
+  if(fbSaveTimer) clearTimeout(fbSaveTimer);
+  fbSaveTimer = setTimeout(saveNow, 350);
+}
+function saveNow(){
+  if(!fbRef || fbApplyingRemote) return;
+  var payload = { data: data, updatedAt: Date.now() };
+  fbRef.set(payload).then(function(){
+    setSyncStatus("synced", "Đồng bộ: đã lưu ✓");
+  }).catch(function(err){
+    setSyncStatus("error", "Đồng bộ: lỗi lưu — kiểm tra mạng");
+  });
+}
+function applyRemote(remoteData){
+  if(!remoteData || !Array.isArray(remoteData.topics)) return;
+  if(JSON.stringify(remoteData) === JSON.stringify(data)){ setSyncStatus("synced", "Đồng bộ: đã lưu ✓"); return; }
+  var ae = document.activeElement;
+  var typing = ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA") && document.body.classList.contains("editing");
+  if(typing){ fbPendingRemote = remoteData; return; }
+  fbApplyingRemote = true;
+  data = remoteData;
+  if(typeof render === "function") render();
+  fbApplyingRemote = false;
+  setSyncStatus("synced", "Đồng bộ: đã cập nhật từ thiết bị khác ✓");
+}
+function initFirebase(){
+  if(typeof firebase === "undefined" || !firebase.initializeApp){
+    setSyncStatus("error", "Đồng bộ: không tải được Firebase — đang dùng dữ liệu trên máy này");
+    return;
+  }
+  try {
+    firebase.initializeApp(firebaseConfig);
+    var db = firebase.database();
+    fbRef = db.ref("okrData");
+    firebase.auth().onAuthStateChanged(function(user){
+      if(user){
+        fbReady = true;
+        fbRef.on("value", function(snap){
+          var val = snap.val();
+          if(!val){ saveNow(); return; }
+          applyRemote(val.data ? val.data : val);
+        }, function(err){
+          setSyncStatus("error", "Đồng bộ: không đọc được dữ liệu");
+        });
+        setSyncStatus("synced", "Đồng bộ: đã kết nối ✓");
+      } else {
+        firebase.auth().signInAnonymously().catch(function(err){
+          setSyncStatus("error", "Đồng bộ: đăng nhập ẩn danh thất bại");
+        });
+      }
+    });
+  } catch(err){
+    setSyncStatus("error", "Đồng bộ: lỗi kết nối Firebase");
+  }
+}
+document.addEventListener("focusout", function(){
+  if(fbPendingRemote){
+    var pending = fbPendingRemote; fbPendingRemote = null;
+    setTimeout(function(){ applyRemote(pending); }, 50);
+  }
+});
 
 /* ================= HIERARCHY LEVELS ================= */
 var LONGTERM = [
@@ -808,17 +905,17 @@ document.addEventListener("click", function(e){
     k.current = Math.max(0, Math.min(k.target, k.current + (act==="plus"? stepFor(k) : -stepFor(k))));
     if(krDone(k)) k.status = "achieved"; else if(k.status==="achieved") k.status = "ontrack";
     if(k.current>0 && k.status==="insufficient") k.status = "ontrack";
-    render();
+    render(); scheduleSave();
   }
   if(act==="cycle" && !editing){
     var k2 = data.topics[ti].krs[ki];
     var idx = STATUS_ORDER.indexOf(k2.status);
     k2.status = STATUS_ORDER[(idx+1) % STATUS_ORDER.length];
-    render(); toast("Đã đổi trạng thái: " + STATUSES[k2.status].label + ". Nhớ Xuất JSON để lưu vào GitHub.");
+    render(); scheduleSave(); toast("Đã đổi trạng thái: " + STATUSES[k2.status].label + " — đã tự lưu.");
   }
-  if(act==="add-kr"){ data.topics[ti].krs.push(kr("KR mới — sửa nội dung tại đây","count",0,1,"","insufficient")); render(); }
-  if(act==="del-kr"){ data.topics[ti].krs.splice(ki,1); render(); }
-  if(act==="del-topic"){ data.topics.splice(ti,1); render(); }
+  if(act==="add-kr"){ data.topics[ti].krs.push(kr("KR mới — sửa nội dung tại đây","count",0,1,"","insufficient")); render(); scheduleSave(); }
+  if(act==="del-kr"){ data.topics[ti].krs.splice(ki,1); render(); scheduleSave(); }
+  if(act==="del-topic"){ data.topics.splice(ti,1); render(); scheduleSave(); }
 });
 
 document.addEventListener("change", function(e){
@@ -826,8 +923,10 @@ document.addEventListener("change", function(e){
   if(el.dataset.tfield){
     var _tf = el.dataset.tfield;
     data.topics[+el.dataset.ti][_tf] = el.value;
-    if(_tf==="priority"){ render(); if(!editing) toast(el.value ? ("Đã đặt PRIORITY " + el.value + (el.value==="1" ? " — xếp lên đầu." : "")) : "Đã bỏ PRIORITY."); return; }
+    if(_tf==="priority"){ render(); scheduleSave(); if(!editing) toast(el.value ? ("Đã đặt PRIORITY " + el.value + (el.value==="1" ? " — xếp lên đầu." : "")) : "Đã bỏ PRIORITY."); return; }
     if(_tf!=="objective") renderSummary();
+    if(_tf==="title" || _tf==="objective" || _tf==="map"){ render(); }
+    scheduleSave();
     return;
   }
   if(el.dataset.field){
@@ -847,8 +946,8 @@ document.addEventListener("change", function(e){
       if(k.status==="insufficient" && !editing) k.current = 0;
     }
     if(f==="type"){ if(k.type==="binary"){ k.target=1; k.current = k.current>0?1:0; } if(k.type==="percent"){ k.target=100; } }
-    render();
-    if(!editing && (f==="current" || f==="status")) toast("Đã cập nhật — nhớ Xuất JSON để lưu vào GitHub.");
+    render(); scheduleSave();
+    if(!editing && (f==="current" || f==="status")) toast("Đã cập nhật — đã tự lưu & đồng bộ.");
   }
 });
 
@@ -860,17 +959,17 @@ $("btnEdit").addEventListener("click", function(){
   this.setAttribute("aria-pressed", editing);
   this.textContent = editing ? "✓ Đang sửa — bấm để xong" : "✎ Sửa (Edit)";
   $("editHint").innerHTML = editing
-    ? "Đang ở <b>chế độ sửa</b>: sửa chữ, số mục tiêu, trạng thái; thêm / bớt KR và Topic. Sửa xong bấm <b>Xuất JSON</b> để lấy file commit lên GitHub."
-    : 'Chế độ xem: bấm vào 1 trạng thái ở dải lọc để xem toàn bộ KR thuộc trạng thái đó — <b>PRIORITY 1</b> tự xếp lên đầu. Đạt 100% tự chuyển Achieved, chọn Achieved tự đầy tiến độ, chọn Insufficient về 0%. Bật <b>Sửa</b> để sửa chữ, thêm / bớt KR và Topic.';
+    ? "Đang ở <b>chế độ sửa</b>: sửa chữ, số mục tiêu, trạng thái; thêm / bớt KR và Topic. Mọi thay đổi <b>tự lưu &amp; đồng bộ tức thì qua Firebase</b> — không cần Xuất JSON nữa (nút đó chỉ để sao lưu)."
+    : 'Chế độ xem: bấm vào 1 trạng thái ở dải lọc để xem toàn bộ KR thuộc trạng thái đó — <b>PRIORITY 1</b> tự xếp lên đầu. Đạt 100% tự chuyển Achieved, chọn Achieved tự đầy tiến độ, chọn Insufficient về 0%. Bật <b>Sửa</b> để sửa chữ, thêm / bớt KR và Topic. Mọi thay đổi <b>tự lưu &amp; đồng bộ tức thì qua Firebase</b> — mở link này trên điện thoại hay máy khác sẽ thấy dữ liệu mới nhất; Xuất / Nhập JSON chỉ còn là bản sao lưu.';
 });
 $("btnAddTopic").addEventListener("click", function(){
   if(!editing) $("btnEdit").click();
   data.topics.push({ title:"Topic mới", map:"—", objective:"Objective — sửa tại đây.", priority:"", krs:[ kr("KR mới — sửa nội dung tại đây","count",0,1,"","insufficient") ] });
-  render();
+  render(); scheduleSave();
   var el = $("topic-" + (data.topics.length-1)); if(el) el.scrollIntoView({behavior:"smooth"});
 });
 $("btnReset").addEventListener("click", function(){
-  data = JSON.parse(JSON.stringify(DEFAULT_DATA)); render(); toast("Đã reset về dữ liệu gốc tháng 12/2026.");
+  data = JSON.parse(JSON.stringify(DEFAULT_DATA)); render(); scheduleSave(); toast("Đã reset về dữ liệu gốc tháng 12/2026 — đã đồng bộ.");
 });
 $("btnTheme").addEventListener("click", function(){
   var cur = document.documentElement.dataset.theme;
@@ -884,14 +983,14 @@ function openModal(mode){
   modalMode = mode;
   $("modal").classList.add("open");
   if(mode==="export"){
-    $("modalTitle").textContent = "Xuất JSON — file dữ liệu OKR";
-    $("modalDesc").textContent = "Tải file này rồi commit vào repo GitHub (hoặc gửi cho Rumi push giúp) để lưu thay đổi lâu dài.";
+    $("modalTitle").textContent = "Xuất JSON — bản sao lưu dữ liệu OKR";
+    $("modalDesc").textContent = "Dữ liệu chính đã tự đồng bộ qua Firebase. File này chỉ là bản sao lưu thủ công — tải về để giữ một bản dự phòng nếu cần.";
     $("modalPrimary").textContent = "Tải file .json";
     $("modalText").value = JSON.stringify(data, null, 2);
     $("modalText").readOnly = true;
   } else {
     $("modalTitle").textContent = "Nhập JSON — nạp dữ liệu OKR";
-    $("modalDesc").textContent = "Dán nội dung JSON vào đây rồi bấm Nạp dữ liệu, hoặc chọn file .json từ máy.";
+    $("modalDesc").textContent = "Dán nội dung JSON vào đây rồi bấm Nạp dữ liệu, hoặc chọn file .json từ máy. Dữ liệu nạp vào sẽ tự đồng bộ lên Firebase cho mọi thiết bị.";
     $("modalPrimary").textContent = "Nạp dữ liệu";
     $("modalText").value = "";
     $("modalText").readOnly = false;
@@ -912,12 +1011,12 @@ $("modalPrimary").addEventListener("click", function(){
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = "okr-thang-12-2026.json"; a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
-    toast("Đã tải file JSON. Commit file này lên GitHub để lưu.");
+    toast("Đã tải file JSON sao lưu.");
   } else {
     try {
       var parsed = JSON.parse($("modalText").value);
       if(!parsed.topics || !Array.isArray(parsed.topics)) throw new Error("bad");
-      data = parsed; render(); $("modal").classList.remove("open"); toast("Đã nạp dữ liệu mới.");
+      data = parsed; render(); scheduleSave(); $("modal").classList.remove("open"); toast("Đã nạp dữ liệu mới — đã đồng bộ.");
     } catch(err){ toast("JSON chưa hợp lệ — kiểm tra lại nội dung đã dán."); }
   }
 });
@@ -925,7 +1024,7 @@ $("fileInput").addEventListener("change", function(){
   var f = this.files[0]; if(!f) return;
   var r = new FileReader();
   r.onload = function(){
-    try { var parsed = JSON.parse(r.result); if(!parsed.topics) throw new Error("bad"); data = parsed; render(); toast("Đã nạp dữ liệu từ file."); }
+    try { var parsed = JSON.parse(r.result); if(!parsed.topics) throw new Error("bad"); data = parsed; render(); scheduleSave(); toast("Đã nạp dữ liệu từ file — đã đồng bộ."); }
     catch(err){ toast("File JSON chưa hợp lệ."); }
   };
   r.readAsText(f); this.value = "";
@@ -933,6 +1032,7 @@ $("fileInput").addEventListener("change", function(){
 
 render();
 switchLevel("month");
+initFirebase();
 </script>
 </body>
 </html>
